@@ -3,11 +3,16 @@ export type Sensor = {
   nome: string;
   tipo: string;
   unidade: string;
+  limiteMinimo: number;
+  limiteMaximo: number;
+  ativo: boolean;
 };
 
 export type Medicao = {
   id: number;
-  sensor: Sensor;
+  sensorId: number;
+  sensorNome: string;
   valor: number;
-  data: Date;
+  data: string; // A API (Spring Boot) devolve a data como uma String ISO
+  status: 'NORMAL' | 'ALERTA' | 'CRITICO'; // O status agora vem pronto do backend!
 };
